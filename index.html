@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Theertha Vijaychandran</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --ink: #1a1a18;
+      --ink-soft: #5a5a52;
+      --accent: #4a7c59;
+      --accent-light: #d6e8dc;
+      --accent-pale: #eef5f0;
+      --line: #e2ddd6;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(247,245,240,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 48px 60px;
+      gap: 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-text { animation: fadeUp 0.9s ease both; }
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .hero-name em { font-style: italic; color: var(--accent); }
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      max-width: 380px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+      border-radius: 2px;
+    }
+    .hero-cta:hover { background: #3a6347; transform: translateY(-1px); }
+
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp 1.1s ease 0.2s both;
+    }
+    .avatar-wrap { position: relative; width: 300px; height: 360px; }
+    .avatar-bg {
+      position: absolute; inset: 0;
+      background: var(--accent-light);
+      border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+      animation: morphBlob 8s ease-in-out infinite;
+    }
+    .avatar-initials {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .initials-text {
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .initials-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 6px;
+      opacity: 0.7;
+    }
+    .deco-ring {
+      position: absolute;
+      width: 340px; height: 400px;
+      top: -20px; left: -20px;
+      border: 1px solid var(--accent-light);
+      border-radius: 55% 45% 50% 50% / 48% 52% 48% 52%;
+      animation: morphRing 9s ease-in-out 1s infinite;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 90px 48px;
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+    .divider {
+      height: 1px;
+      background: var(--line);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--ink-soft);
+      font-weight: 300;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px 20px;
+      border-radius: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    #education { background: var(--accent-pale); max-width: 100%; }
+    #education > .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 90px 48px;
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 32px 28px;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .edu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(74,124,89,0.1); }
+    .edu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--accent);
+    }
+    .edu-year {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .edu-degree {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .edu-field {
+      font-style: italic;
+      font-family: var(--serif);
+      color: var(--ink-soft);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .edu-note { font-size: 0.82rem; color: var(--ink-soft); font-weight: 300; }
+
+    .skills-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover { background: var(--accent); color: #fff; }
+
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .hobby-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 32px 24px;
+      border-radius: 4px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .hobby-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .hobby-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .hobby-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hobby-desc { font-size: 0.82rem; color: var(--ink-soft); font-weight: 300; }
+
+    #contact { background: var(--ink); max-width: 100%; }
+    #contact > .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 90px 48px;
+    }
+    #contact .section-label { color: var(--accent-light); }
+    #contact .section-title { color: #fff; margin-bottom: 16px; }
+    #contact .section-subtitle {
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      margin-bottom: 48px;
+      font-size: 0.95rem;
+    }
+    .contact-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .contact-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.85);
+      padding: 13px 24px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      font-weight: 300;
+    }
+    .contact-pill:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .contact-pill span { font-size: 1rem; }
+
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+      padding: 24px 48px;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes morphBlob {
+      0%,100% { border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%; }
+      33%      { border-radius: 45% 55% 45% 55% / 55% 45% 55% 45%; }
+      66%      { border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%; }
+    }
+    @keyframes morphRing {
+      0%,100% { border-radius: 55% 45% 50% 50% / 48% 52% 48% 52%; }
+      50%      { border-radius: 45% 55% 55% 45% / 52% 48% 52% 48%; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { gap: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 48px; text-align: center; }
+      .hero-tagline { margin: 0 auto 32px; }
+      .hero-visual { display: none; }
+      section { padding: 64px 24px; }
+      #education > .inner, #contact > .inner { padding: 64px 24px; }
+      .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hobbies-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hobbies-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Theertha V.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Personal Portfolio</p>
+      <h1 class="hero-name">Theertha<br/><em>Vijaychandran</em></h1>
+      <p class="hero-tagline">
+        Zoologist turned Data Scientist — bridging the natural world with the intelligence of machines.
+      </p>
+      <a class="hero-cta" href="#contact">Get in Touch →</a>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-wrap">
+        <div class="avatar-bg"></div>
+        <div class="deco-ring"></div>
+        <div class="avatar-initials">
+          <span class="initials-text">TV</span>
+          <span class="initials-sub">Zoology · Data · Bio AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <section id="about">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">A curious mind at the<br/>intersection of life & data.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Hi! I'm <strong>Theertha Vijaychandran</strong>, a passionate and driven individual with a deep love for the biological sciences and the power of data. My academic journey began with unravelling the wonders of the animal kingdom through a <strong>B.Sc. in Zoology</strong>.</p>
+        <p>Now, I'm channelling that curiosity into the future — pursuing an <strong>M.Sc. in Data Science and Bio AI</strong>, where I explore how artificial intelligence can transform our understanding of life itself.</p>
+        <p>I believe the most exciting discoveries happen at the edges of disciplines, where biology meets algorithms and nature inspires intelligence.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">B.Sc.</div>
+          <div class="stat-label">Zoology Graduate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">M.Sc.</div>
+          <div class="stat-label">Data Science & Bio AI</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Bio</div>
+          <div class="stat-label">AI Enthusiast</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity & Drive</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="education" style="padding:0;">
+    <div class="inner">
+      <p class="section-label">Academic Journey</p>
+      <h2 class="section-title">Education & Skills</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <p class="edu-year">Completed</p>
+          <p class="edu-degree">Bachelor of Science</p>
+          <p class="edu-field">Zoology</p>
+          <p class="edu-note">Studied animal biology, ecology, taxonomy, and life sciences. Built a strong foundation in biological research and scientific thinking.</p>
+        </div>
+        <div class="edu-card">
+          <p class="edu-year">Currently Pursuing</p>
+          <p class="edu-degree">Master of Science</p>
+          <p class="edu-field">Data Science & Bio AI</p>
+          <p class="edu-note">Exploring machine learning, bioinformatics, and artificial intelligence applied to biological systems and life sciences research.</p>
+        </div>
+      </div>
+      <p class="skills-title">Skills & Interests</p>
+      <div class="skills-grid">
+        <span class="skill-tag">Data Science</span>
+        <span class="skill-tag">Bio AI</span>
+        <span class="skill-tag">Bioinformatics</span>
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Zoology</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Ecology</span>
+        <span class="skill-tag">Scientific Research</span>
+        <span class="skill-tag">Animal Behaviour</span>
+        <span class="skill-tag">Statistical Modelling</span>
+        <span class="skill-tag">Natural Language Processing</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="hobbies">
+    <p class="section-label">Beyond Academics</p>
+    <h2 class="section-title">Hobbies & Interests</h2>
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <span class="hobby-icon">🦋</span>
+        <p class="hobby-name">Wildlife Observation</p>
+        <p class="hobby-desc">Watching and learning about animal behaviour in their natural habitats — a lifelong passion rooted in Zoology.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">📊</span>
+        <p class="hobby-name">Data Exploration</p>
+        <p class="hobby-desc">Finding stories hidden in datasets — turning numbers into meaningful insights about the world around us.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">📚</span>
+        <p class="hobby-name">Reading</p>
+        <p class="hobby-desc">From science journals to popular non-fiction — always learning, always curious about new ideas.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">🌿</span>
+        <p class="hobby-name">Nature & Environment</p>
+        <p class="hobby-desc">Deep appreciation for biodiversity and conservation — the natural world is both my classroom and my inspiration.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">🤖</span>
+        <p class="hobby-name">AI Research</p>
+        <p class="hobby-desc">Keeping up with the latest in artificial intelligence and exploring how it can serve biological sciences.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">✍️</span>
+        <p class="hobby-name">Writing</p>
+        <p class="hobby-desc">Documenting ideas, reflections, and learnings — writing is how I process and share what I discover.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:0;">
+    <div class="inner">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Whether it's collaboration, research, or just a conversation — I'd love to hear from you.</p>
+      <div class="contact-row">
+        <a class="contact-pill" href="mailto:theertha@email.com">
+          <span>✉️</span> theertha@email.com
+        </a>
+        <a class="contact-pill" href="https://linkedin.com/in/theertha" target="_blank">
+          <span>💼</span> LinkedIn
+        </a>
+        <a class="contact-pill" href="https://github.com/theertha" target="_blank">
+          <span>💻</span> GitHub
+        </a>
+        <a class="contact-pill" href="#">
+          <span>📍</span> Kerala, India
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Theertha Vijaychandran &nbsp;·&nbsp; Crafted with care
+  </footer>
+
+</body>
+</html>
